@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Password Function</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .container {
+            display: block;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #45a049;
+        }
+        .error-message {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <!-- 密码输入界面 -->
+    <div id="login-container" class="container">
+        <h1>Password Protected</h1>
+        <form id="password-form">
+            <input type="password" id="password" placeholder="Enter password" required>
+            <button type="submit" class="btn">Unlock</button>
+        </form>
+        <p id="error-message" class="error-message"></p>
+    </div>
+    
+    <!-- 内容展示区域 -->
+    <div id="content-container" class="container hidden">
+        <div id="content-4" class="content-module">
+            <h2>Test Content</h2>
+            <p>This is the test content for password 'wxy'.</p>
+            <button class="btn back-btn">Back to Login</button>
+        </div>
+    </div>
+    
+    <script>
+        // DOM元素
+        const loginContainer = document.getElementById('login-container');
+        const passwordForm = document.getElementById('password-form');
+        const passwordInput = document.getElementById('password');
+        const contentContainer = document.getElementById('content-container');
+        const errorMessage = document.getElementById('error-message');
+        
+        // DOM加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM加载完成，初始化密码功能');
+            
+            // 密码表单提交事件
+            passwordForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const password = passwordInput.value.trim();
+                console.log('密码表单提交，密码：', password);
+                
+                // 检查密码
+                if (password === 'wxy') {
+                    console.log('密码正确，显示content-4');
+                    showContent(4);
+                } else {
+                    console.log('密码错误，显示错误信息');
+                    errorMessage.textContent = 'Incorrect password. Please try again.';
+                    errorMessage.style.display = 'block';
+                }
+            });
+            
+            // 返回按钮事件
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('back-btn')) {
+                    console.log('返回按钮被点击，显示登录界面');
+                    // 隐藏内容容器
+                    contentContainer.classList.add('hidden');
+                    
+                    // 显示登录容器
+                    loginContainer.classList.remove('hidden');
+                    
+                    // 重置错误信息
+                    errorMessage.textContent = '';
+                    errorMessage.style.display = 'none';
+                }
+            });
+        });
+        
+        // 显示内容
+        function showContent(contentId) {
+            console.log('showContent called with contentId:', contentId);
+            
+            // 直接显示HTML中已有的.content-module元素
+            const contentModule = document.getElementById(`content-${contentId}`);
+            if (!contentModule) {
+                console.error('Content module not found:', `content-${contentId}`);
+                return;
+            }
+            
+            // 隐藏登录容器
+            loginContainer.classList.add('hidden');
+            
+            // 显示内容容器
+            contentContainer.classList.remove('hidden');
+            
+            console.log('Content module shown successfully:', `content-${contentId}`);
+        }
+    </script>
+</body>
+</html>
